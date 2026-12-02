@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daemi — Old School &amp; Miami · biliard, ping-pong, darts</title>
+<meta name="description" content="Daemi: un local, două lumi. Zona Old School cu lemn și alamă, zona Miami cu neoane. Biliard, ping-pong și darts, rezervare online.">
+<link rel="icon" href="img/logo-mic.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,650;1,9..144,500;1,9..144,600&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=IBM+Plex+Mono:wght@400;500;600&family=Monoton&family=Mr+Dafoe&display=swap">
+<link rel="stylesheet" href="assets/daemi.css">
+<script src="assets/daemi.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="index.html"><img class="brand-mark" src="img/logo-mic.png" alt="Daemi"></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Deschide meniul">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="links" id="navLinks" aria-label="Navigare principală">
+      <a href="index.html" aria-current="page">Acasă</a>
+      <a href="despre.html">Despre</a>
+      <a href="meniu.html">Meniu</a>
+      <a href="rezervari.html">Rezervare</a>
+      <a href="contact.html">Contact</a>
+      <a href="rezervari.html" class="nav-cta">Rezervă masa</a>
+    </nav>
+    <a class="btn btn-cta" href="rezervari.html">Rezervă masa</a>
+  </div>
+</header>
+
+<main>
+  <h1 class="visually-hidden">Daemi — Old School și Miami</h1>
+
+  <section class="split-hero" aria-label="Alege zona" style="padding:0;">
+    <div class="split-badge" aria-hidden="true">
+      <img src="img/logo.png" alt="">
+      <span>un local · două lumi</span>
+    </div>
+
+    <a class="half half-os" data-zone="oldskool" href="rezervari.html#oldskool">
+      <div class="half-content">
+        <h2 class="os-title"><small>Zona 01</small>Old School</h2>
+        <div class="brass-rule" aria-hidden="true">✦</div>
+        <p class="desc">Lemn masiv, alamă, postav verde și lumină caldă de bec. Biliard cum se juca pe vremuri.</p>
+        <p class="meta" data-zone-summary="oldskool"></p>
+        <span class="btn btn-cta">Rezervă în Old School →</span>
+      </div>
+    </a>
+
+    <a class="half half-mi" data-zone="miami" href="rezervari.html#miami">
+      <div class="synth" aria-hidden="true">
+        <div class="synth-stars"></div>
+        <div class="synth-sun"></div>
+        <div class="synth-horizon"></div>
+        <div class="synth-grid"></div>
+        <div class="synth-palms">
+          <svg class="p-left" viewBox="0 0 220 420" fill="currentColor"><path d="M96 420C101 330 112 245 124 160l11 3c-10 85-18 170-21 257z"/><path d="M128 158C96 128 54 126 8 156c44-14 86-12 120 6z"/><path d="M130 158c26-40 66-50 88-26-26-12-56-4-86 30z"/><path d="M128 158C118 108 88 76 44 64c42 22 70 54 82 98z"/><path d="M130 158c16-52 46-80 84-86-34 16-58 46-80 90z"/><path d="M128 160C100 166 70 192 52 236c30-36 56-56 78-70z"/><path d="M132 160c26 8 50 34 58 78-18-36-38-56-60-70z"/></svg>
+          <svg class="p-right" viewBox="0 0 220 420" fill="currentColor"><path d="M96 420C101 330 112 245 124 160l11 3c-10 85-18 170-21 257z"/><path d="M128 158C96 128 54 126 8 156c44-14 86-12 120 6z"/><path d="M130 158c26-40 66-50 88-26-26-12-56-4-86 30z"/><path d="M128 158C118 108 88 76 44 64c42 22 70 54 82 98z"/><path d="M130 158c16-52 46-80 84-86-34 16-58 46-80 90z"/><path d="M128 160C100 166 70 192 52 236c30-36 56-56 78-70z"/><path d="M132 160c26 8 50 34 58 78-18-36-38-56-60-70z"/></svg>
+        </div>
+      </div>
+      <div class="half-content">
+        <p class="eyebrow">Zona 02</p>
+        <h2 class="mi-title"><span class="neon-tube neon-pink flicker">Miami</span><span class="neon-script neon-cyan">nights</span></h2>
+        <p class="desc">Neoane roz și turcoaz, mese care strălucesc în întuneric. Vibe de vineri seara, în orice zi.</p>
+        <p class="meta" data-zone-summary="miami"></p>
+        <span class="btn btn-ghost">Rezervă în Miami →</span>
+      </div>
+    </a>
+
+    <div class="split-vs" aria-hidden="true">vs</div>
+  </section>
+
+  <div class="intro-strip">
+    <div class="wrap intro-grid">
+      <h2 data-reveal>Un singur local, <em>două lumi</em>. Tu alegi în care joci diseară.</h2>
+      <div class="intro-stat" data-reveal=".1">
+        <div class="n" data-zone-count="oldskool"></div>
+        <div class="l">mese în Old School · <span data-zone-summary="oldskool"></span></div>
+      </div>
+      <div class="intro-stat is-mi" data-reveal=".2">
+        <div class="n" data-zone-count="miami"></div>
+        <div class="l">mese în Miami · <span data-zone-summary="miami"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="about" id="despre">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Despre Daemi</p>
+        <h2>Bere rece, mese bune și seri care se lungesc de la sine</h2>
+      </div>
+      <div class="interior-grid">
+        <figure data-reveal>
+          <img src="img/sala-biliard.jpg" alt="Sala cu mese de biliard cu postav turcoaz, sub tavan boltit din lemn, cu lămpi suspendate deasupra fiecărei mese" loading="lazy">
+          <figcaption>Sala de biliard</figcaption>
+        </figure>
+        <figure data-reveal=".1">
+          <img src="img/bar.jpg" alt="Barul din lemn masiv, sub bolți de cărămidă aparentă, cu lămpi suspendate cu fir roșu" loading="lazy">
+          <figcaption>Barul, sub bolțile de cărămidă</figcaption>
+        </figure>
+      </div>
+      <div class="about-grid">
+        <div data-reveal><p class="pull">„Aici nu vii doar la o bere — vii să câștigi o partidă în fața prietenilor.”</p></div>
+        <div data-reveal=".1">
+          <p>Daemi e un bar sub bolți de cărămidă, împărțit în două: o parte <b>Old School</b>, caldă și clasică, și o parte <b>Miami</b>, plină de neoane.</p>
+          <p class="find-label">Ce găsești la noi:</p>
+          <ul class="find-list">
+            <li>biliard, ping-pong și darts, în ambele zone</li>
+            <li>bere la draft și la sticlă, Guinness la microdraft</li>
+            <li>vin, whiskey și shots</li>
+            <li>rezervare online, fără telefon</li>
+          </ul>
+          <a class="btn btn-ghost" href="despre.html">Mai multe despre noi →</a>
+        </div>
+      </div>
+      <div class="tunnel-teaser" data-reveal>
+        <p><b>Ai auzit de tunelurile de sub Satu Mare?</b> Se zice că pivnița noastră avea drum spre ele — pe aici s-ar fi ascuns și Pintea Viteazul.</p>
+        <a class="btn btn-ghost" href="despre.html#tuneluri">Legenda tunelurilor →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="meniu">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Meniu &amp; băuturi</p>
+        <h2>De la robinet și din frigider</h2>
+        <p>Bere la draft, Guinness, vin și tării. Cât să reziști o seară întreagă la masă.</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card" data-reveal>
+          <h3>La draft</h3>
+          <ul class="menu-list">
+            <li><span><span class="name">Guinness</span><span class="desc">microdraft</span></span><span class="price">26 lei</span></li>
+            <li><span><span class="name">Blanc 1664</span><span class="desc">la robinet</span></span><span class="price">18 lei</span></li>
+            <li><span><span class="name">Carlsberg</span><span class="desc">la robinet</span></span><span class="price">14 lei</span></li>
+            <li><span><span class="name">Tuborg</span><span class="desc">la robinet</span></span><span class="price">12 lei</span></li>
+          </ul>
+        </div>
+        <div class="menu-card" data-reveal=".1">
+          <h3>Pe lângă</h3>
+          <ul class="menu-list">
+            <li><span><span class="name">Weihenstephaner</span><span class="desc">sticlă 0,33 l</span></span><span class="price">16 lei</span></li>
+            <li><span><span class="name">Rasova Moft</span><span class="desc">vin alb, roșu sau rosé · sticlă</span></span><span class="price">80 lei</span></li>
+            <li><span><span class="name">Jack Daniel's</span><span class="desc">whiskey</span></span><span class="price">22 lei</span></li>
+            <li><span><span class="name">Bumbu</span><span class="desc">rom, shot</span></span><span class="price">12 lei</span></li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:2rem;"><a class="btn btn-ghost" href="meniu.html">Tot meniul →</a></div>
+    </div>
+  </section>
+
+  <section style="background:var(--surface-2);" id="rezervare">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Rezervare online</p>
+        <h2>În ce lume joci diseară?</h2>
+        <p>Alegi zona, masa și ora. Gratuit, fără plată în avans.</p>
+      </div>
+      <div class="zone-cards">
+        <a class="zone-card" data-zone="oldskool" href="rezervari.html#oldskool" data-reveal>
+          <p class="eyebrow">Zona 01</p>
+          <h3>Old School</h3>
+          <p>Lemn, alamă și lumină caldă. Pentru partide liniștite și bere la draft.</p>
+          <span class="meta" data-zone-summary="oldskool"></span>
+          <span class="btn btn-cta">Rezervă aici →</span>
+        </a>
+        <a class="zone-card" data-zone="miami" href="rezervari.html#miami" data-reveal=".1">
+          <div class="synth" aria-hidden="true"><div class="synth-stars"></div><div class="synth-sun"></div><div class="synth-horizon"></div><div class="synth-grid"></div></div>
+          <p class="eyebrow">Zona 02</p>
+          <h3><span class="neon-tube neon-pink">Miami</span></h3>
+          <p>Neoane, culoare și energie. Pentru seri în care nu te grăbești acasă.</p>
+          <span class="meta" data-zone-summary="miami"></span>
+          <span class="btn btn-cta">Rezervă aici →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" id="locatie">
+  <div class="wrap foot-grid">
+    <div>
+      <h3>Locație</h3>
+      <p class="muted">Piața Libertății 18<br>440662 Satu Mare</p>
+      <iframe class="map-embed" src="https://maps.google.com/maps?q=Pia%C8%9Ba%20Libert%C4%83%C8%9Bii%2018%2C%20440662%20Satu%20Mare&amp;z=17&amp;output=embed" title="Daemi pe hartă — Piața Libertății 18, Satu Mare" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Pia%C8%9Ba%20Libert%C4%83%C8%9Bii%2018%2C%20440662%20Satu%20Mare">Deschide în Google Maps →</a>
+    </div>
+    <div>
+      <h3>Program</h3>
+      <ul class="hours-list">
+        <li><span>Luni – Joi</span><span class="t">17:00 – 01:00</span></li>
+        <li><span>Vineri – Sâmbătă</span><span class="t">17:00 – 03:00</span></li>
+        <li><span>Duminică</span><span class="t">16:00 – 00:00</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p class="muted">+40 7xx xxx xxx<br>rezervari@daemi.ro</p>
+      <p class="muted" style="margin-top:1rem;">Instagram · Facebook</p>
+      <p class="placeholder-note">* date de contact provizorii</p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span data-year></span> Daemi</span>
+    <span class="foot-zones"><span class="os">Old School</span><span class="mi">Miami</span></span>
+    <span>Rezervările sunt gratuite · fără plată în avans</span>
+  </div>
+</footer>
+
+</body>
+</html>

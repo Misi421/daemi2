@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rezervă o masă — Daemi</title>
+<meta name="description" content="Rezervă o masă la Daemi: alege zona Old School sau Miami, masa, ziua și ora.">
+<link rel="icon" href="img/logo-mic.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,650;1,9..144,500;1,9..144,600&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=IBM+Plex+Mono:wght@400;500;600&family=Monoton&family=Mr+Dafoe&display=swap">
+<link rel="stylesheet" href="assets/daemi.css">
+<script src="assets/daemi.js"></script>
+</head>
+<body data-zone="oldskool">
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="index.html"><img class="brand-mark" src="img/logo-mic.png" alt="Daemi"></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Deschide meniul">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="links" id="navLinks" aria-label="Navigare principală">
+      <a href="index.html">Acasă</a>
+      <a href="despre.html">Despre</a>
+      <a href="meniu.html">Meniu</a>
+      <a href="rezervari.html" aria-current="page">Rezervare</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="rz-head">
+  <div class="bg bg-os" aria-hidden="true"></div>
+  <div class="bg bg-mi" aria-hidden="true">
+    <div class="synth">
+      <div class="synth-stars"></div>
+      <div class="synth-sun"></div>
+      <div class="synth-horizon"></div>
+      <div class="synth-grid"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow">Rezervare online</p>
+    <h1 id="rzTitle">Rezervă-ți masa</h1>
+    <p class="lead">Două lumi sub același acoperiș. Alege-ți zona, masa, ziua și ora — durează câteva secunde.</p>
+  </div>
+</div>
+
+<main class="wrap rz-main">
+
+  <div class="zone-switch" id="zoneSwitch" role="tablist" aria-label="Alege zona">
+    <button class="zone-pick" type="button" role="tab" data-zone="oldskool" id="pick-oldskool" aria-controls="rzPanel">
+      <span class="zp-check">Aleasă</span>
+      <span class="zp-name">Old School</span>
+      <span class="zp-meta" data-zone-summary="oldskool"></span>
+    </button>
+    <button class="zone-pick" type="button" role="tab" data-zone="miami" id="pick-miami" aria-controls="rzPanel">
+      <div class="synth" aria-hidden="true"><div class="synth-sun"></div><div class="synth-horizon"></div><div class="synth-grid"></div></div>
+      <span class="zp-check">Aleasă</span>
+      <span class="zp-name neon-tube neon-pink">Miami</span>
+      <span class="zp-meta" data-zone-summary="miami"></span>
+    </button>
+  </div>
+
+  <div class="rz-panel" id="rzPanel" role="tabpanel">
+
+    <div id="bookingFlow">
+      <div class="rz-step">
+        <div class="step-title">
+          <span class="num">01</span><h2>Alege masa</h2>
+          <span class="hint" id="floorHint"></span>
+        </div>
+        <div class="floor" id="floor" role="group" aria-label="Mesele din zonă"></div>
+      </div>
+
+      <div class="rz-step">
+        <div class="step-title"><span class="num">02</span><h2>Ziua și ora</h2></div>
+        <div class="cal-wrap">
+          <div role="group" aria-label="Alege ziua">
+            <div class="cal-head">
+              <button class="cal-nav" id="calPrev" type="button" aria-label="Luna anterioară">‹</button>
+              <span class="cal-month" id="calMonthLabel"></span>
+              <button class="cal-nav" id="calNext" type="button" aria-label="Luna următoare">›</button>
+            </div>
+            <div class="cal-weekdays" id="calWeekdays"></div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+          <div>
+            <p class="slot-day" id="slotDay"></p>
+            <div class="slot-legend">
+              <span><i class="swatch free"></i> liber</span>
+              <span><i class="swatch taken"></i> ocupat</span>
+              <span><i class="swatch sel"></i> ales</span>
+            </div>
+            <div class="slot-grid" id="slotGrid" role="group" aria-label="Alege ora"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rz-step">
+        <div class="step-title"><span class="num">03</span><h2>Datele tale</h2></div>
+        <p class="form-placeholder" id="formPlaceholder">Alege o oră liberă mai sus și completezi aici numele și telefonul.</p>
+        <div class="book-form" id="bookForm" hidden>
+          <p class="book-summary">Rezervi <b id="sumTable">—</b> pe <b id="sumDate">—</b> la ora <b id="sumTime">—</b>.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fName">Nume</label>
+              <input id="fName" type="text" autocomplete="name" placeholder="Ion Popescu" maxlength="60">
+            </div>
+            <div class="field">
+              <label for="fPhone">Telefon</label>
+              <input id="fPhone" type="tel" autocomplete="tel" placeholder="07xx xxx xxx" maxlength="24">
+            </div>
+            <div class="field">
+              <label for="fPeople">Persoane</label>
+              <input id="fPeople" type="text" inputmode="numeric" placeholder="2" maxlength="2">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-cta" id="submitBooking" type="button">Confirmă rezervarea</button>
+            <button class="btn btn-ghost" id="cancelBooking" type="button">Renunță</button>
+            <span class="form-msg" id="formMsg" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rz-step ticket" id="ticket" tabindex="-1">
+      <div class="ticket-card">
+        <div class="t-rows">
+          <span class="t-big" id="tkHeadline">Te așteptăm!</span>
+          <div><div class="t-label">Zona</div><div class="t-val" id="tkZone"></div></div>
+          <div><div class="t-label">Masa</div><div class="t-val" id="tkTable"></div></div>
+          <div><div class="t-label">Ziua</div><div class="t-val" id="tkDate"></div></div>
+          <div><div class="t-label">Ora</div><div class="t-val" id="tkTime"></div></div>
+          <div><div class="t-label">Pe numele</div><div class="t-val" id="tkName"></div></div>
+          <div><div class="t-label">Persoane</div><div class="t-val" id="tkPeople"></div></div>
+        </div>
+        <div class="t-stub">Daemi · rezervare</div>
+      </div>
+      <p class="ticket-note">Fă-i un screenshot. Dacă întârzii peste 15 minute, sună-ne să-ți ținem masa.</p>
+      <div class="ticket-actions">
+        <button class="btn btn-cta" id="newBooking" type="button">Încă o rezervare</button>
+        <a class="btn btn-ghost" href="meniu.html">Vezi meniul</a>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="note">Rezervarea e gratuită, fără plată în avans. Un slot = 60 de minute.</p>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-bottom">
+    <span>© <span data-year></span> Daemi</span>
+    <span class="foot-zones"><span class="os">Old School</span><span class="mi">Miami</span></span>
+    <a href="contact.html">Locație &amp; program →</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var D = window.DAEMI;
+
+  var WEEKDAYS = ["Lun","Mar","Mie","Joi","Vin","Sâm","Dum"];
+  var DAY_SHORT = ["Dum","Lun","Mar","Mie","Joi","Vin","Sâm"];
+  var DAY_LONG = ["duminică","luni","marți","miercuri","joi","vineri","sâmbătă"];
+  var MONTHS = ["ianuarie","februarie","martie","aprilie","mai","iunie","iulie","august","septembrie","octombrie","noiembrie","decembrie"];
+  var MAX_MONTHS_AHEAD = 3;
+
+  function pad(n){ return String(n).padStart(2,"0"); }
+  function dateKey(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+  function parseKey(s){ var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function todayStart(){ var t = new Date(); t.setHours(0,0,0,0); return t; }
+  /* h = ora "extinsă" (24 = 00:00 a doua zi, 25 = 01:00 etc.) */
+  function slotKey(tableId, dStr, h){ return tableId+"::"+dStr+"::"+pad(h % 24)+":00"; }
+  function slotStart(dStr, h){ var d = parseKey(dStr); d.setHours(h); return d; }
+  function hoursFor(dStr){
+    var range = D.HOURS[parseKey(dStr).getDay()], out = [];
+    for(var h = range[0]; h < range[1]; h++) out.push(h);
+    return out;
+  }
+  function fmtHour(h){ return pad(h % 24)+":00"; }
+  function fmtDate(dStr){ var d = parseKey(dStr); return DAY_SHORT[d.getDay()]+" "+d.getDate()+" "+MONTHS[d.getMonth()].slice(0,3)+"."; }
+  function tableById(id){ return D.TABLES.filter(function(t){ return t.id === id; })[0]; }
+  function tableLabel(t){ return D.TYPES[t.type].label+" · Masa "+t.nr; }
+
+  /* ---------- stare ---------- */
+  var view = { zone:"oldskool", tableId:null, dateStr:dateKey(todayStart()), hour:null };
+  try{
+    var saved = JSON.parse(sessionStorage.getItem("daemi-view") || "null");
+    if(saved && D.zoneById(saved.zone)){ view.zone = saved.zone; view.tableId = saved.tableId; view.dateStr = saved.dateStr || view.dateStr; }
+  }catch(e){}
+  var hashZone = location.hash.replace("#","");
+  if(D.zoneById(hashZone)) view.zone = hashZone;
+  if(parseKey(view.dateStr) < todayStart()) view.dateStr = dateKey(todayStart());
+  var cursor = (function(){ var d = parseKey(view.dateStr); return {y:d.getFullYear(), m:d.getMonth()}; })();
+
+  function saveView(){
+    try{ sessionStorage.setItem("daemi-view", JSON.stringify({zone:view.zone, tableId:view.tableId, dateStr:view.dateStr})); }catch(e){}
+  }
+
+  /* ---------- elemente ---------- */
+  var $ = function(id){ return document.getElementById(id); };
+  var floorEl = $("floor"), slotGridEl = $("slotGrid"), calGridEl = $("calGrid");
+  var bookFormEl = $("bookForm"), formMsgEl = $("formMsg"), placeholderEl = $("formPlaceholder");
+  var flowEl = $("bookingFlow"), ticketEl = $("ticket");
+
+  /* ---------- zonă ---------- */
+  function setZone(id, fromUser){
+    view.zone = id;
+    var tables = D.tablesIn(id);
+    if(!tables.some(function(t){ return t.id === view.tableId; })) view.tableId = tables.length ? tables[0].id : null;
+    view.hour = null;
+    document.body.setAttribute("data-zone", id);
+    Array.prototype.forEach.call(document.querySelectorAll(".zone-pick"), function(b){
+      var on = b.getAttribute("data-zone") === id;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    var title = $("rzTitle");
+    if(id === "miami"){
+      title.innerHTML = '<span class="neon-tube neon-pink flicker">Miami</span> <span class="neon-script neon-cyan" style="font-size:.9em">nights</span>';
+    } else {
+      title.innerHTML = 'Rezervă în <em style="font-style:italic;color:var(--accent-strong)">Old School</em>';
+    }
+    if(fromUser && history.replaceState) history.replaceState(null, "", "#"+id);
+    showFlow();
+    closeForm();
+    renderAll();
+    saveView();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".zone-pick"), function(b){
+    b.addEventListener("click", function(){ setZone(b.getAttribute("data-zone"), true); });
+    b.addEventListener("keydown", function(e){
+      if(e.key === "ArrowRight" || e.key === "ArrowLeft"){
+        var other = document.querySelector('.zone-pick:not([data-zone="'+b.getAttribute("data-zone")+'"])');
+        other.focus(); other.click(); e.preventDefault();
+      }
+    });
+  });
+  window.addEventListener("hashchange", function(){
+    var z = location.hash.replace("#","");
+    if(D.zoneById(z) && z !== view.zone) setZone(z, false);
+  });
+
+  /* ---------- planul sălii ---------- */
+  function freeCount(tableId, dStr){
+    var now = new Date();
+    return hoursFor(dStr).filter(function(h){
+      return slotStart(dStr, h) > now && !D.store.isTaken(slotKey(tableId, dStr, h));
+    }).length;
+  }
+  function renderFloor(){
+    floorEl.innerHTML = "";
+    var tables = D.tablesIn(view.zone);
+    $("floorHint").textContent = D.zoneSummary(view.zone);
+    tables.forEach(function(t){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tbl t-"+t.type;
+      b.setAttribute("aria-pressed", String(t.id === view.tableId));
+      var free = freeCount(t.id, view.dateStr);
+      b.innerHTML =
+        '<span class="tbl-art" aria-hidden="true"><span class="top"></span><span class="nr">'+t.nr+'</span></span>'+
+        '<span class="tbl-name">'+tableLabel(t)+'</span>'+
+        '<span class="tbl-free">'+(free ? '<b>'+free+'</b> '+(free === 1 ? "oră liberă" : "ore libere")+' · '+fmtDate(view.dateStr) : 'plin · '+fmtDate(view.dateStr))+'</span>';
+      b.addEventListener("click", function(){
+        view.tableId = t.id; view.hour = null;
+        closeForm(); renderFloor(); renderSlots(); saveView();
+      });
+      floorEl.appendChild(b);
+    });
+  }
+
+  /* ---------- calendar ---------- */
+  $("calWeekdays").innerHTML = WEEKDAYS.map(function(w){ return "<span>"+w+"</span>"; }).join("");
+  function renderCalendar(){
+    var y = cursor.y, m = cursor.m, today = todayStart();
+    $("calMonthLabel").textContent = MONTHS[m]+" "+y;
+    var thisMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    var curMonth = new Date(y, m, 1);
+    $("calPrev").disabled = curMonth <= thisMonth;
+    $("calNext").disabled = curMonth >= new Date(today.getFullYear(), today.getMonth()+MAX_MONTHS_AHEAD, 1);
+
+    calGridEl.innerHTML = "";
+    var offset = (new Date(y, m, 1).getDay()+6) % 7;
+    for(var i = 0; i < offset; i++){
+      var e = document.createElement("div"); e.className = "cal-day is-empty"; calGridEl.appendChild(e);
+    }
+    var days = new Date(y, m+1, 0).getDate();
+    for(var day = 1; day <= days; day++){
+      (function(d){
+        var dStr = dateKey(d);
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "cal-day"; b.textContent = String(d.getDate());
+        b.setAttribute("aria-label", DAY_LONG[d.getDay()]+" "+d.getDate()+" "+MONTHS[d.getMonth()]);
+        b.setAttribute("aria-pressed", String(dStr === view.dateStr));
+        if(+d === +today) b.classList.add("is-today");
+        if(d < today) b.disabled = true;
+        b.addEventListener("click", function(){
+          view.dateStr = dStr; view.hour = null;
+          closeForm(); renderCalendar(); renderFloor(); renderSlots(); saveView();
+        });
+        calGridEl.appendChild(b);
+      })(new Date(y, m, day));
+    }
+  }
+  $("calPrev").addEventListener("click", function(){ if(--cursor.m < 0){ cursor.m = 11; cursor.y--; } renderCalendar(); });
+  $("calNext").addEventListener("click", function(){ if(++cursor.m > 11){ cursor.m = 0; cursor.y++; } renderCalendar(); });
+
+  /* ---------- sloturi ---------- */
+  function renderSlots(){
+    slotGridEl.innerHTML = "";
+    var t = tableById(view.tableId);
+    var d = parseKey(view.dateStr);
+    $("slotDay").innerHTML = (t ? "<b>"+tableLabel(t)+"</b> · " : "")+DAY_LONG[d.getDay()]+", "+d.getDate()+" "+MONTHS[d.getMonth()];
+    if(!t){ slotGridEl.innerHTML = '<p class="slot-empty">Nu e nicio masă în zona asta.</p>'; return; }
+    var now = new Date();
+    hoursFor(view.dateStr).forEach(function(h){
+      var key = slotKey(t.id, view.dateStr, h);
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "slot-btn"; b.textContent = fmtHour(h);
+      if(slotStart(view.dateStr, h) <= now){ b.dataset.state = "past"; b.disabled = true; b.title = "A trecut"; }
+      else if(D.store.isTaken(key)){ b.dataset.state = "taken"; b.disabled = true; b.title = "Ocupat"; }
+      else if(view.hour === h){ b.dataset.state = "selected"; }
+      else { b.dataset.state = "free"; }
+      b.addEventListener("click", function(){ openForm(h); });
+      slotGridEl.appendChild(b);
+    });
+  }
+
+  /* ---------- formular ---------- */
+  function openForm(h){
+    view.hour = h;
+    var t = tableById(view.tableId);
+    $("sumTable").textContent = tableLabel(t);
+    $("sumDate").textContent = fmtDate(view.dateStr);
+    $("sumTime").textContent = fmtHour(h);
+    formMsgEl.textContent = "";
+    bookFormEl.hidden = false; placeholderEl.hidden = true;
+    renderSlots();
+    bookFormEl.scrollIntoView({behavior:"smooth", block:"nearest"});
+    setTimeout(function(){ $("fName").focus({preventScroll:true}); }, 350);
+  }
+  function closeForm(){
+    view.hour = null;
+    bookFormEl.hidden = true; placeholderEl.hidden = false;
+  }
+  $("cancelBooking").addEventListener("click", function(){ closeForm(); renderSlots(); });
+
+  $("submitBooking").addEventListener("click", function(){
+    if(view.hour === null) return;
+    var name = $("fName").value.trim();
+    var phone = $("fPhone").value.trim();
+    var people = $("fPeople").value.replace(/[^0-9]/g,"");
+    function err(msg, field){ formMsgEl.dataset.kind = "err"; formMsgEl.textContent = msg; if(field) $(field).focus(); }
+    if(name.length < 2) return err("Scrie-ne numele tău.", "fName");
+    if(phone.replace(/[^0-9]/g,"").length < 10) return err("Numărul de telefon pare incomplet.", "fPhone");
+
+    var h = view.hour, t = tableById(view.tableId);
+    if(slotStart(view.dateStr, h) <= new Date()){ closeForm(); renderSlots(); return err("Ora asta tocmai a trecut, alege alta."); }
+    var key = slotKey(t.id, view.dateStr, h);
+    var ok = D.store.add(key, {
+      zone:view.zone, table:t.id, date:view.dateStr, time:fmtHour(h),
+      name:name, phone:phone, people:people || null, ts:new Date().toISOString()
+    });
+    if(!ok){ renderSlots(); return err("Cineva tocmai a luat ora asta. Alege alta."); }
+
+    $("tkHeadline").textContent = view.zone === "miami" ? "You're in" : "Te așteptăm!";
+    $("tkZone").textContent = D.zoneById(view.zone).name;
+    $("tkTable").textContent = tableLabel(t);
+    $("tkDate").textContent = fmtDate(view.dateStr);
+    $("tkTime").textContent = fmtHour(h);
+    $("tkName").textContent = name;
+    $("tkPeople").textContent = people || "—";
+    ["fName","fPhone","fPeople"].forEach(function(id){ $(id).value = ""; });
+    closeForm();
+    flowEl.hidden = true;
+    ticketEl.classList.add("show");
+    ticketEl.focus({preventScroll:true});
+    ticketEl.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  function showFlow(){ flowEl.hidden = false; ticketEl.classList.remove("show"); }
+  $("newBooking").addEventListener("click", function(){ showFlow(); renderAll(); $("rzPanel").scrollIntoView({behavior:"smooth", block:"start"}); });
+
+  function renderAll(){ renderFloor(); renderCalendar(); renderSlots(); }
+
+  setZone(view.zone, false);
+})();
+</script>
+</body>
+</html>

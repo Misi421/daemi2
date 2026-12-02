@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Despre — Daemi</title>
+<meta name="description" content="Povestea Daemi: un bar sub bolți de cărămidă, împărțit în zona Old School și zona Miami.">
+<link rel="icon" href="img/logo-mic.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,650;1,9..144,500;1,9..144,600&amp;family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Monoton&amp;family=Mr+Dafoe&amp;display=swap">
+<link rel="stylesheet" href="assets/daemi.css">
+<script src="assets/daemi.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="index.html"><img class="brand-mark" src="img/logo-mic.png" alt="Daemi"></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Deschide meniul">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="links" id="navLinks" aria-label="Navigare principală">
+      <a href="index.html">Acasă</a>
+      <a href="despre.html" aria-current="page">Despre</a>
+      <a href="meniu.html">Meniu</a>
+      <a href="rezervari.html">Rezervare</a>
+      <a href="contact.html">Contact</a>
+      <a href="rezervari.html" class="nav-cta">Rezervă masa</a>
+    </nav>
+    <a class="btn btn-cta" href="rezervari.html">Rezervă masa</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Despre local</p>
+    <h1>Povestea noastră</h1>
+    <p>O pivniță cu bolți de cărămidă, o legendă cu tuneluri și un local împărțit în două lumi.</p>
+  </div>
+</div>
+
+<main>
+  <section class="about">
+    <div class="wrap">
+      <div class="interior-grid">
+        <figure data-reveal>
+          <img src="img/sala-biliard.jpg" alt="Sala cu mese de biliard cu postav turcoaz, sub tavan boltit din lemn, cu lămpi suspendate deasupra fiecărei mese">
+          <figcaption>Sala de biliard</figcaption>
+        </figure>
+        <figure data-reveal=".1">
+          <img src="img/bar.jpg" alt="Barul din lemn masiv, sub bolți de cărămidă aparentă, cu lămpi suspendate cu fir roșu">
+          <figcaption>Barul, sub bolțile de cărămidă</figcaption>
+        </figure>
+      </div>
+      <div class="about-grid">
+        <div data-reveal><p class="pull">„Aici nu vii doar la o bere — vii să câștigi o partidă în fața prietenilor.”</p></div>
+        <div data-reveal=".1">
+          <p>Daemi e un bar de cartier sub bolți de cărămidă, cu mese de biliard, ping-pong și darts. Am împărțit localul în două zone, fiecare cu atmosfera ei — ca să-ți alegi seara după cum ai chef.</p>
+          <p class="find-label">Ce găsești la noi:</p>
+          <ul class="find-list">
+            <li>biliard, ping-pong și darts</li>
+            <li>bere la draft și la sticlă, Guinness la microdraft</li>
+            <li>vin, whiskey și shots</li>
+            <li>rezervare online, fără telefon</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tunnel" id="tuneluri">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Sub bolți</p>
+        <h2>Ce se ascunde sub Satu Mare</h2>
+      </div>
+
+      <div class="tunnel-grid">
+        <div class="tunnel-story" data-reveal>
+          <p class="tunnel-lead">Bătrânii din zonă spun că pe sub județ trece o rețea de tuneluri care lega cetățile între ele: Sătmarul, Ardudul, Careiul și Medieșu Aurit.</p>
+          <p>Pe aici ar fi fugit stăpânii cetăților când veneau dușmanii. Și tot pe aici dispărea fără urmă Pintea Viteazul, exact când potera credea că l-a prins.</p>
+          <p>Se zice că și pivnița noastră, cu bolțile ei de cărămidă, avea cândva drum spre tunelurile astea. N-o putem dovedi. Dar nici n-o putem nega — și o bere se bea mai bine lângă o legendă.</p>
+        </div>
+
+        <figure class="tunnel-map" data-reveal=".1">
+          <svg viewBox="30 55 560 345" role="img" aria-labelledby="mapTitle mapDesc">
+            <title id="mapTitle">Harta tunelurilor din legendă</title>
+            <desc id="mapDesc">Hartă schematică: tuneluri legendare care pleacă din Ardud spre Satu Mare, Carei, Medieșu Aurit și Acâș.</desc>
+            <defs>
+              <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#E4BE4A" stop-opacity=".55"/>
+                <stop offset="100%" stop-color="#E4BE4A" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <!-- tuneluri (legendă) -->
+            <g class="tun tun-legend">
+              <path d="M334 242 C 320 190, 345 140, 334 95"/>
+              <path d="M334 242 C 260 250, 140 230, 83 187"/>
+              <path d="M334 242 C 400 220, 470 160, 499 95"/>
+              <path d="M334 95 C 280 120, 150 150, 83 187"/>
+            </g>
+            <!-- Ardud – Acâș: "catacombele lui Pintea" -->
+            <g class="tun tun-pintea"><path d="M334 242 C 300 270, 300 300, 279 334"/></g>
+            <text class="map-note" x="110" y="296">„catacombele lui Pintea”</text>
+            <text class="map-note" x="110" y="312">~15 km, după legendă</text>
+
+            <!-- localități -->
+            <g class="town"><circle cx="83" cy="187" r="6"/><text x="83" y="172" text-anchor="middle">Carei</text></g>
+            <g class="town"><circle cx="499" cy="95" r="6"/><text x="499" y="80" text-anchor="middle">Medieșu Aurit</text></g>
+            <g class="town"><circle cx="279" cy="334" r="6"/><text x="279" y="360" text-anchor="middle">Acâș</text></g>
+            <g class="town town-castle">
+              <circle cx="334" cy="242" r="26" fill="url(#glow)" stroke="none"/>
+              <rect x="326" y="234" width="16" height="16" rx="1"/>
+              <text x="368" y="240">Cetatea Ardud</text>
+              <text class="map-note" x="368" y="257">singurul tunel vizitabil azi</text>
+            </g>
+            <g class="town town-daemi">
+              <circle class="pulse" cx="334" cy="95" r="10"/>
+              <circle cx="334" cy="95" r="7"/>
+              <text x="318" y="92" text-anchor="end">Satu Mare</text>
+              <text class="daemi-label" x="318" y="112" text-anchor="end">Daemi · aici</text>
+            </g>
+            <!-- roza vânturilor -->
+            <g class="compass" transform="translate(548 360)">
+              <path d="M0 -22 L5 0 L0 22 L-5 0 Z"/><text y="-28" text-anchor="middle">N</text>
+            </g>
+          </svg>
+          <figcaption>Schiță după legende, nu după măsurători. Liniile întrerupte sunt tunelurile pe care nu le-a văzut nimeni.</figcaption>
+        </figure>
+      </div>
+
+      <ol class="tunnel-timeline">
+        <li data-reveal><span class="when">sec. XV</span><span class="what">Bertalan Dragfi, viitor voievod al Transilvaniei, ridică cetatea de la Ardud.</span></li>
+        <li data-reveal=".08"><span class="when">1670–1703</span><span class="what">Trăiește Pintea Viteazul. Legenda îl ascunde în „catacombele” dintre Ardud și Acâș.</span></li>
+        <li data-reveal=".16"><span class="when">sec. XVIII</span><span class="what">Francisc Rákóczi al II-lea ar fi scăpat de armata austriacă tot pe sub pământ.</span></li>
+        <li data-reveal=".24"><span class="when">1730</span><span class="what">Alexandru Károlyi construiește un castel pe locul fortăreței de la Ardud.</span></li>
+        <li data-reveal=".32"><span class="when">azi</span><span class="what">La Cetatea Ardud se vizitează câteva zeci de metri de tunel. Ramificațiile spre Acâș și Satu Mare sunt înfundate și n-au fost săpate niciodată.</span></li>
+      </ol>
+
+      <aside class="tunnel-truth" data-reveal>
+        <p class="eyebrow">Ce zic istoricii</p>
+        <p>Nimeni n-a demonstrat până azi un drum subteran între localități. Muzeul Județean Satu Mare crede că tunelurile erau mult mai scurte: ieșiri de salvare de lângă biserici și castele. Restul e poveste — pe care o spunem cu plăcere, la masă.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Cele două zone</p>
+        <h2>Old School sau Miami?</h2>
+        <p>Aceeași bere, aceleași mese — atmosferă complet diferită.</p>
+      </div>
+      <div class="zone-cards">
+        <a class="zone-card" data-zone="oldskool" href="rezervari.html#oldskool" data-reveal>
+          <p class="eyebrow">Zona 01</p>
+          <h3>Old School</h3>
+          <p>Lemn masiv, alamă, postav verde și lumină caldă de bec. Pentru partide liniștite și conversații lungi.</p>
+          <span class="meta" data-zone-summary="oldskool"></span>
+          <span class="btn btn-cta">Rezervă aici →</span>
+        </a>
+        <a class="zone-card" data-zone="miami" href="rezervari.html#miami" data-reveal=".1">
+          <div class="synth" aria-hidden="true"><div class="synth-stars"></div><div class="synth-sun"></div><div class="synth-horizon"></div><div class="synth-grid"></div></div>
+          <p class="eyebrow">Zona 02</p>
+          <h3><span class="neon-tube neon-pink">Miami</span></h3>
+          <p>Neoane roz și turcoaz, mese care strălucesc în întuneric. Pentru seri cu gașca.</p>
+          <span class="meta" data-zone-summary="miami"></span>
+          <span class="btn btn-cta">Rezervă aici →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-bottom">
+    <span>© <span data-year></span> Daemi</span>
+    <span class="foot-zones"><span class="os">Old School</span><span class="mi">Miami</span></span>
+    <a href="contact.html">Locație &amp; program →</a>
+  </div>
+</footer>
+
+</body>
+</html>

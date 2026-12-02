@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#15110C">
+<title>Daemi · Bar</title>
+<link rel="icon" href="img/logo-mic.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&amp;family=Work+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/daemi.css">
+<style>
+/* ===== Pagina barmanului — stil Old School ===== */
+body.bar{min-height:100svh; -webkit-tap-highlight-color:transparent; user-select:none;}
+.bar-top{
+  position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:1rem; flex-wrap:wrap;
+  padding:.8rem clamp(.9rem,3vw,1.6rem); background:rgba(21,17,12,.94); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.bar-top img{height:1.7rem;}
+.bar-clock{font-family:"IBM Plex Mono",monospace; font-size:1.3rem; font-weight:600; color:var(--ink);}
+.bar-today{font-size:.82rem; color:var(--ink-soft);}
+.bar-today b{font-family:"IBM Plex Mono",monospace; color:var(--accent-strong); font-size:1rem;}
+.bar-actions{margin-left:auto; display:flex; gap:.5rem; flex-wrap:wrap;}
+.bar-btn{
+  font:600 .85rem "Work Sans",sans-serif; color:var(--ink); background:var(--surface-2);
+  border:1px solid var(--line); border-radius:10px; padding:.6rem .9rem; cursor:pointer; min-height:2.75rem;
+}
+.bar-btn:hover{border-color:var(--accent);}
+.bar-btn.primary{background:var(--cta); border-color:var(--cta); color:#fff;}
+.bar-btn.danger{background:transparent; border-color:rgba(240,149,79,.5); color:#F0954F;}
+.bar-btn.ghost{background:transparent;}
+
+.bar-main{padding:clamp(1rem,3vw,1.8rem) clamp(.9rem,3vw,1.6rem) 4rem; max-width:1300px; margin:0 auto;}
+.zone-h{display:flex; align-items:baseline; gap:.8rem; margin:1.6rem 0 .8rem;}
+.zone-h:first-child{margin-top:0;}
+.zone-h h2{font-size:1.5rem; font-style:italic;}
+.zone-h span{font-family:"IBM Plex Mono",monospace; font-size:.8rem; color:var(--ink-soft);}
+.tables{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:.9rem;}
+
+.tcard{
+  position:relative; border-radius:14px; border:1px solid var(--line); background:var(--surface);
+  padding:1rem 1.1rem; min-height:170px; display:flex; flex-direction:column; gap:.4rem;
+  cursor:pointer; text-align:left; color:var(--ink); font-family:inherit; width:100%;
+  transition:border-color .2s ease, box-shadow .2s ease, transform .1s ease;
+}
+.tcard:active{transform:scale(.985);}
+.tcard .t-name{font-family:"Fraunces",serif; font-style:italic; font-weight:600; font-size:1.35rem;}
+.tcard .t-status{font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft);}
+.tcard .t-hint{margin-top:auto; font-size:.85rem; color:var(--ink-soft);}
+.tcard.free .t-status::before{content:"● "; color:#5FB59A;}
+
+.tcard.on{border-color:var(--accent); background:linear-gradient(180deg,#2A1E10,#1E170F); box-shadow:0 0 0 1px rgba(201,162,39,.3), 0 14px 30px -14px rgba(201,162,39,.45);}
+.tcard.on .t-status{color:var(--accent-strong);}
+.tcard.on .t-status::before{content:"● "; color:#E4BE4A; animation:blink 1.4s infinite;}
+.tcard.paused{border-color:#6E7FA0; background:#1A1A20;}
+.tcard.paused .t-status{color:#AFC0E0;}
+.tcard.paused .t-status::before{content:"❚❚ "; animation:none;}
+@keyframes blink{50%{opacity:.25;}}
+.t-timer{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:clamp(2rem,4vw,2.5rem); line-height:1; letter-spacing:-.02em;}
+.t-meta{display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; font-size:.85rem; color:var(--ink-soft);}
+.t-cost{font-family:"IBM Plex Mono",monospace; font-size:1.35rem; font-weight:600; color:var(--accent-strong);}
+.t-note{font-family:"Fraunces",serif; font-size:.9rem; color:var(--ink); font-style:italic;}
+.t-row{display:flex; gap:.5rem; margin-top:.4rem;}
+.t-row .bar-btn{flex:1; padding:.55rem .4rem;}
+
+/* modal */
+.modal{position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:1rem; background:rgba(0,0,0,.7);}
+.modal.open{display:flex;}
+.modal-box{width:min(520px,100%); max-height:90svh; overflow:auto; background:var(--surface); border:1px solid var(--accent); border-radius:16px; padding:1.4rem; box-shadow:0 30px 70px -20px #000;}
+.modal-box h3{font-size:1.4rem; font-style:italic; margin-bottom:.8rem;}
+.modal-box .big{font-family:"IBM Plex Mono",monospace; font-size:2.6rem; font-weight:600; color:var(--accent-strong); line-height:1.1;}
+.modal-box .rows{display:grid; grid-template-columns:auto 1fr; gap:.35rem 1rem; margin:1rem 0; font-size:.92rem;}
+.modal-box .rows dt{color:var(--ink-soft);}
+.modal-box .rows dd{margin:0; font-family:"IBM Plex Mono",monospace; text-align:right;}
+.modal-actions{display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.2rem;}
+.modal-actions .bar-btn{flex:1;}
+.field{display:flex; flex-direction:column; gap:.3rem; margin-bottom:.8rem;}
+.field label{font-size:.78rem; font-weight:600; color:var(--ink-soft);}
+.field input,.field select{font:inherit; padding:.65rem .8rem; border-radius:8px; border:1px solid var(--line); background:var(--ground); color:var(--ink); user-select:text;}
+.set-grid{display:grid; grid-template-columns:1fr 6.5rem 5rem; gap:.5rem .6rem; align-items:center; margin-bottom:1rem;}
+.set-grid .h{font-size:.72rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.08em;}
+.set-grid input{font:inherit; padding:.55rem .6rem; border-radius:8px; border:1px solid var(--line); background:var(--ground); color:var(--ink); width:100%;}
+.hist{list-style:none; margin:0; padding:0;}
+.hist li{display:grid; grid-template-columns:1fr auto; gap:.1rem 1rem; padding:.6rem 0; border-bottom:1px solid var(--line); font-size:.9rem;}
+.hist .s{color:var(--ink-soft); font-size:.8rem; font-family:"IBM Plex Mono",monospace;}
+.hist .c{font-family:"IBM Plex Mono",monospace; color:var(--accent-strong); font-weight:600; grid-row:span 2; align-self:center;}
+.muted-note{font-size:.78rem; color:var(--ink-soft); margin-top:.8rem;}
+
+/* ecran PIN */
+.lock{position:fixed; inset:0; z-index:100; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.2rem; padding:1.5rem;
+  background:linear-gradient(180deg, rgba(15,12,8,.9), rgba(15,12,8,.97)), url("img/bar.jpg") center/cover;}
+.lock[hidden]{display:none;}
+.lock img{height:3rem;}
+.lock h1{font-size:1.6rem; font-style:italic;}
+.pin-dots{display:flex; gap:.8rem; height:1.2rem;}
+.pin-dots i{width:.9rem; height:.9rem; border-radius:50%; border:2px solid var(--accent);}
+.pin-dots i.f{background:var(--accent);}
+.pin-dots.err{animation:shake .4s;}
+@keyframes shake{25%{transform:translateX(-8px);} 75%{transform:translateX(8px);}}
+.pin-pad{display:grid; grid-template-columns:repeat(3,4.6rem); gap:.7rem;}
+.pin-pad button{height:4.6rem; border-radius:50%; border:1px solid var(--line); background:rgba(39,29,18,.85); color:var(--ink); font:600 1.5rem "IBM Plex Mono",monospace; cursor:pointer;}
+.pin-pad button:active{background:var(--accent); color:#120C05;}
+.pin-pad .k-sm{font-size:.85rem; font-family:"Work Sans",sans-serif;}
+.lock-msg{min-height:1.2em; font-size:.85rem; color:#F0954F;}
+</style>
+</head>
+<body class="bar">
+
+<!-- ===== ecran PIN ===== -->
+<div class="lock" id="lock">
+  <img src="img/logo-mic.png" alt="Daemi">
+  <h1>Acces bar</h1>
+  <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+  <div class="pin-pad" id="pinPad">
+    <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+    <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+    <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+    <button type="button" class="k-sm" data-k="clear">Șterge</button><button type="button">0</button><button type="button" class="k-sm" data-k="back">⌫</button>
+  </div>
+  <p class="lock-msg" id="lockMsg"></p>
+</div>
+
+<header class="bar-top">
+  <img src="img/logo-mic.png" alt="Daemi">
+  <span class="bar-clock" id="clock">--:--</span>
+  <span class="bar-today">Încasat azi: <b id="todayTotal">0 lei</b></span>
+  <div class="bar-actions">
+    <button class="bar-btn" type="button" id="btnHistory">Istoric</button>
+    <button class="bar-btn" type="button" id="btnSettings">Setări</button>
+    <button class="bar-btn ghost" type="button" id="btnLock">Blochează</button>
+  </div>
+</header>
+
+<main class="bar-main" id="zones"></main>
+
+<!-- ===== modal ===== -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- date ---------- */
+  var KEY = "daemi-bar-v1";
+  var DEFAULT = {
+    config:{
+      types:[
+        { id:"biliard",  label:"Biliard",   price:30, count:3 },
+        { id:"pingpong", label:"Ping-pong", price:20, count:3 },
+        { id:"darts",    label:"Darts",     price:15, count:3 }
+      ],
+      rounding:"1",        // minute: 1 = la minut, 15, 30, 60 = oră începută
+      pinHash:null         // null = PIN implicit 1234
+    },
+    sessions:{},           // tableId -> {start, pausedAt, pausedMs, note}
+    history:[]             // {table, start, end, ms, cost, note}
+  };
+  function load(){
+    try{
+      var s = JSON.parse(localStorage.getItem(KEY));
+      if(s && s.config && s.sessions && s.history) return s;
+    }catch(e){}
+    return JSON.parse(JSON.stringify(DEFAULT));
+  }
+  var S = load();
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ alert("Nu s-a putut salva în browser."); } }
+
+  /* ---------- utilitare ---------- */
+  var $ = function(id){ return document.getElementById(id); };
+  function pad(n){ return String(n).padStart(2,"0"); }
+  function hm(ts){ var d = new Date(ts); return pad(d.getHours())+":"+pad(d.getMinutes()); }
+  function dur(ms){ var s = Math.max(0, Math.floor(ms/1000)); return pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60); }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function lei(n){ return (Math.round(n*100)/100).toLocaleString("ro-RO",{maximumFractionDigits:2})+" lei"; }
+  function typeOf(tableId){ var id = tableId.split("-")[0]; return S.config.types.filter(function(t){ return t.id === id; })[0]; }
+  function tableLabel(tableId){ var t = typeOf(tableId); return (t ? t.label : "?")+" · Masa "+tableId.split("-")[1]; }
+
+  function playedMs(sess, now){
+    var end = sess.pausedAt || now;
+    return end - sess.start - (sess.pausedMs || 0);
+  }
+  function costFor(tableId, ms){
+    var t = typeOf(tableId); if(!t) return 0;
+    var step = parseInt(S.config.rounding,10) || 1;
+    var min = ms/60000;
+    if(min <= 0) return 0;
+    var billed = Math.ceil(min/step)*step;
+    return Math.round(billed/60*t.price*100)/100;
+  }
+  function roundingText(){
+    var r = S.config.rounding;
+    return r === "1" ? "la minut" : r === "60" ? "pe oră începută" : "pe "+r+" min începute";
+  }
+
+  /* ---------- PIN ---------- */
+  async function sha(t){
+    if(!(window.crypto && crypto.subtle)) return "plain:"+t;
+    var b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("daemi:"+t));
+    return Array.prototype.map.call(new Uint8Array(b), function(x){ return x.toString(16).padStart(2,"0"); }).join("");
+  }
+  var pin = "";
+  function drawDots(){ Array.prototype.forEach.call($("pinDots").children, function(d,i){ d.classList.toggle("f", i < pin.length); }); }
+  async function tryPin(){
+    var h = await sha(pin);
+    var ok = S.config.pinHash ? h === S.config.pinHash : pin === "1234";
+    if(ok){
+      try{ sessionStorage.setItem("daemi-bar-open","1"); }catch(e){}
+      $("lock").hidden = true; $("lockMsg").textContent = ""; keepAwake();
+    } else {
+      $("pinDots").classList.remove("err"); void $("pinDots").offsetWidth; $("pinDots").classList.add("err");
+      $("lockMsg").textContent = "PIN greșit";
+    }
+    pin = ""; drawDots();
+  }
+  $("pinPad").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    var k = b.getAttribute("data-k");
+    if(k === "clear") pin = ""; else if(k === "back") pin = pin.slice(0,-1); else if(pin.length < 4) pin += b.textContent;
+    drawDots();
+    if(pin.length === 4) setTimeout(tryPin, 120);
+  });
+  document.addEventListener("keydown", function(e){
+    if($("lock").hidden) return;
+    if(/^[0-9]$/.test(e.key) && pin.length < 4){ pin += e.key; drawDots(); if(pin.length === 4) setTimeout(tryPin,120); }
+    else if(e.key === "Backspace"){ pin = pin.slice(0,-1); drawDots(); }
+  });
+  try{ if(sessionStorage.getItem("daemi-bar-open") === "1") $("lock").hidden = true; }catch(e){}
+  $("btnLock").addEventListener("click", function(){
+    try{ sessionStorage.removeItem("daemi-bar-open"); }catch(e){}
+    $("lock").hidden = false;
+  });
+
+  /* ecranul nu se stinge cât e deschisă pagina (unde merge) */
+  var lockSentinel = null;
+  function keepAwake(){
+    if(!("wakeLock" in navigator) || document.visibilityState !== "visible") return;
+    navigator.wakeLock.request("screen").then(function(l){ lockSentinel = l; }).catch(function(){});
+  }
+  document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible"){ render(); if($("lock").hidden) keepAwake(); } });
+
+  /* ---------- mese ---------- */
+  function allTables(){
+    var out = [];
+    S.config.types.forEach(function(t){ for(var i = 1; i <= t.count; i++) out.push(t.id+"-"+i); });
+    return out;
+  }
+  function render(){
+    var now = Date.now();
+    var html = "";
+    S.config.types.forEach(function(t){
+      if(t.count < 1) return;
+      html += '<div class="zone-h"><h2>'+esc(t.label)+'</h2><span>'+lei(t.price)+' / oră · '+roundingText()+'</span></div><div class="tables">';
+      for(var i = 1; i <= t.count; i++){
+        var id = t.id+"-"+i, s = S.sessions[id];
+        if(!s){
+          html += '<button type="button" class="tcard free" data-id="'+id+'" data-act="start">'+
+            '<span class="t-status">Liberă</span><span class="t-name">Masa '+i+'</span>'+
+            '<span class="t-hint">Atinge ca să pornești timpul</span></button>';
+        } else {
+          var ms = playedMs(s, now);
+          html += '<div class="tcard '+(s.pausedAt ? "paused" : "on")+'" data-id="'+id+'">'+
+            '<span class="t-status">'+(s.pausedAt ? "Pauză" : "Ocupată")+'</span>'+
+            '<span class="t-name">Masa '+i+'</span>'+
+            (s.note ? '<span class="t-note">'+esc(s.note)+'</span>' : '')+
+            '<span class="t-timer" data-timer="'+id+'">'+dur(ms)+'</span>'+
+            '<div class="t-meta"><span>de la <b>'+hm(s.start)+'</b></span><span class="t-cost" data-cost="'+id+'">'+lei(costFor(id, ms))+'</span></div>'+
+            '<div class="t-row">'+
+              '<button type="button" class="bar-btn" data-id="'+id+'" data-act="'+(s.pausedAt ? "resume" : "pause")+'">'+(s.pausedAt ? "Continuă" : "Pauză")+'</button>'+
+              '<button type="button" class="bar-btn" data-id="'+id+'" data-act="note">Notă</button>'+
+              '<button type="button" class="bar-btn primary" data-id="'+id+'" data-act="stop">Stop</button>'+
+            '</div></div>';
+        }
+      }
+      html += '</div>';
+    });
+    $("zones").innerHTML = html;
+    renderTotals();
+  }
+  function tick(){
+    var now = Date.now(), d = new Date(now);
+    $("clock").textContent = pad(d.getHours())+":"+pad(d.getMinutes());
+    Object.keys(S.sessions).forEach(function(id){
+      var s = S.sessions[id], ms = playedMs(s, now);
+      var t = document.querySelector('[data-timer="'+id+'"]'), c = document.querySelector('[data-cost="'+id+'"]');
+      if(t) t.textContent = dur(ms);
+      if(c) c.textContent = lei(costFor(id, ms));
+    });
+  }
+  /* „azi” = tura de seară: de la 06:00 la 06:00 a doua zi */
+  function shiftStart(){ var d = new Date(); if(d.getHours() < 6) d.setDate(d.getDate()-1); d.setHours(6,0,0,0); return +d; }
+  function todayEntries(){ var a = shiftStart(); return S.history.filter(function(h){ return h.end >= a; }); }
+  function renderTotals(){
+    var sum = todayEntries().reduce(function(a,h){ return a + h.cost; }, 0);
+    $("todayTotal").textContent = lei(sum);
+  }
+
+  $("zones").addEventListener("click", function(e){
+    var el = e.target.closest("[data-act]"); if(!el) return;
+    var id = el.getAttribute("data-id"), act = el.getAttribute("data-act"), s = S.sessions[id], now = Date.now();
+    if(act === "start" && !s){ S.sessions[id] = { start:now, pausedAt:null, pausedMs:0, note:"" }; }
+    else if(act === "pause" && s && !s.pausedAt){ s.pausedAt = now; }
+    else if(act === "resume" && s && s.pausedAt){ s.pausedMs += now - s.pausedAt; s.pausedAt = null; }
+    else if(act === "note" && s){ openNote(id); return; }
+    else if(act === "stop" && s){ openStop(id); return; }
+    save(); render();
+  });
+
+  /* ---------- modal ---------- */
+  function openModal(html){ $("modalBox").innerHTML = html; $("modal").classList.add("open"); }
+  function closeModal(){ $("modal").classList.remove("open"); $("modalBox").innerHTML = ""; }
+  $("modal").addEventListener("click", function(e){ if(e.target === $("modal")) closeModal(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeModal(); });
+
+  function openNote(id){
+    var s = S.sessions[id];
+    openModal('<h3>'+tableLabel(id)+'</h3>'+
+      '<div class="field"><label for="noteIn">Notă (nume client, ce a comandat…)</label><input id="noteIn" maxlength="40" value="'+esc(s.note||"")+'"></div>'+
+      '<div class="modal-actions"><button class="bar-btn ghost" type="button" id="mCancel">Renunță</button><button class="bar-btn primary" type="button" id="mOk">Salvează</button></div>');
+    $("noteIn").focus();
+    $("mCancel").onclick = closeModal;
+    $("mOk").onclick = function(){ s.note = $("noteIn").value.trim(); save(); closeModal(); render(); };
+  }
+
+  function openStop(id){
+    var s = S.sessions[id], now = Date.now();
+    var wasPaused = !!s.pausedAt;
+    if(!wasPaused){ s.pausedAt = now; save(); render(); }   // oprim timpul cât timp e deschis bonul
+    var ms = playedMs(s, now), cost = costFor(id, ms), t = typeOf(id);
+    openModal('<h3>'+tableLabel(id)+'</h3>'+
+      '<div class="big">'+lei(cost)+'</div>'+
+      '<dl class="rows">'+
+        '<dt>Început</dt><dd>'+hm(s.start)+'</dd>'+
+        '<dt>Oprit</dt><dd>'+hm(s.pausedAt)+'</dd>'+
+        '<dt>Timp jucat</dt><dd>'+dur(ms)+'</dd>'+
+        (s.pausedMs > 999 ? '<dt>Pauze</dt><dd>'+dur(s.pausedMs)+'</dd>' : '')+
+        '<dt>Tarif</dt><dd>'+lei(t.price)+'/oră, '+roundingText()+'</dd>'+
+        (s.note ? '<dt>Notă</dt><dd>'+esc(s.note)+'</dd>' : '')+
+      '</dl>'+
+      '<div class="modal-actions">'+
+        '<button class="bar-btn" type="button" id="mBack">Mai joacă</button>'+
+        '<button class="bar-btn primary" type="button" id="mPaid">Încasat</button>'+
+      '</div>'+
+      '<div class="modal-actions"><button class="bar-btn danger" type="button" id="mVoid">Pornită din greșeală (șterge fără încasare)</button></div>');
+    $("mBack").onclick = function(){ if(!wasPaused){ s.pausedMs += Date.now() - s.pausedAt; s.pausedAt = null; save(); } closeModal(); render(); };
+    $("mPaid").onclick = function(){
+      S.history.unshift({ table:id, label:tableLabel(id), start:s.start, end:s.pausedAt, ms:ms, cost:cost, note:s.note||"" });
+      if(S.history.length > 2000) S.history.length = 2000;
+      delete S.sessions[id]; save(); closeModal(); render();
+    };
+    $("mVoid").onclick = function(){
+      if(!confirm("Ștergi sesiunea de la "+tableLabel(id)+" fără să o încasezi?")) return;
+      delete S.sessions[id]; save(); closeModal(); render();
+    };
+  }
+
+  $("btnHistory").addEventListener("click", function(){
+    var list = todayEntries();
+    var sum = list.reduce(function(a,h){ return a + h.cost; }, 0);
+    openModal('<h3>Istoric — tura de azi</h3>'+
+      '<div class="big">'+lei(sum)+'</div><p class="muted-note">'+list.length+' '+(list.length === 1 ? "masă încasată" : "mese încasate")+' de la 06:00</p>'+
+      (list.length ? '<ul class="hist">'+list.map(function(h){
+        return '<li><span>'+esc(h.label)+(h.note ? ' · <i>'+esc(h.note)+'</i>' : '')+'</span><span class="c">'+lei(h.cost)+'</span>'+
+               '<span class="s">'+hm(h.start)+' – '+hm(h.end)+' · '+dur(h.ms)+'</span></li>';
+      }).join("")+'</ul>' : '<p class="muted-note">Nimic încasat încă.</p>')+
+      '<div class="modal-actions"><button class="bar-btn primary" type="button" id="mClose">Închide</button></div>');
+    $("mClose").onclick = closeModal;
+  });
+
+  $("btnSettings").addEventListener("click", function(){
+    var rows = S.config.types.map(function(t,i){
+      return '<span>'+esc(t.label)+'</span>'+
+        '<input type="number" min="0" step="1" inputmode="decimal" data-price="'+i+'" value="'+t.price+'">'+
+        '<input type="number" min="0" max="20" step="1" inputmode="numeric" data-count="'+i+'" value="'+t.count+'">';
+    }).join("");
+    var r = S.config.rounding;
+    openModal('<h3>Setări</h3>'+
+      '<div class="set-grid"><span class="h">Tip</span><span class="h">Lei / oră</span><span class="h">Mese</span>'+rows+'</div>'+
+      '<div class="field"><label for="setRound">Cum se taxează timpul</label><select id="setRound">'+
+        '<option value="1"'+(r==="1"?" selected":"")+'>La minut (exact)</option>'+
+        '<option value="15"'+(r==="15"?" selected":"")+'>Pe 15 minute începute</option>'+
+        '<option value="30"'+(r==="30"?" selected":"")+'>Pe 30 de minute începute</option>'+
+        '<option value="60"'+(r==="60"?" selected":"")+'>Pe oră începută</option></select></div>'+
+      '<div class="field"><label for="setPin">PIN nou (4 cifre, lasă gol ca să rămână cel vechi)</label><input id="setPin" inputmode="numeric" maxlength="4" autocomplete="off"></div>'+
+      '<div class="modal-actions"><button class="bar-btn ghost" type="button" id="mCancel">Renunță</button><button class="bar-btn primary" type="button" id="mSave">Salvează</button></div>'+
+      '<div class="modal-actions"><button class="bar-btn danger" type="button" id="mWipe">Golește istoricul</button></div>'+
+      '<p class="muted-note">Mesele ocupate rămân pornite. Dacă scazi numărul de mese, o masă ocupată nu dispare până nu o oprești.</p>');
+    $("mCancel").onclick = closeModal;
+    $("mWipe").onclick = function(){ if(confirm("Ștergi tot istoricul încasărilor din acest dispozitiv?")){ S.history = []; save(); closeModal(); render(); } };
+    $("mSave").onclick = async function(){
+      var bad = false;
+      S.config.types.forEach(function(t,i){
+        var p = parseFloat(document.querySelector('[data-price="'+i+'"]').value);
+        var c = parseInt(document.querySelector('[data-count="'+i+'"]').value,10);
+        if(isNaN(p) || p < 0 || isNaN(c) || c < 0 || c > 20){ bad = true; return; }
+        var busyMax = Object.keys(S.sessions).filter(function(id){ return id.split("-")[0] === t.id; })
+                        .reduce(function(m,id){ return Math.max(m, parseInt(id.split("-")[1],10)); }, 0);
+        t.price = p; t.count = Math.max(c, busyMax);
+      });
+      if(bad){ alert("Verifică prețurile și numărul de mese (0–20)."); return; }
+      S.config.rounding = $("setRound").value;
+      var np = $("setPin").value.trim();
+      if(np){
+        if(!/^[0-9]{4}$/.test(np)){ alert("PIN-ul trebuie să aibă exact 4 cifre."); return; }
+        S.config.pinHash = await sha(np);
+      }
+      save(); closeModal(); render();
+    };
+  });
+
+  /* dacă pagina e deschisă pe două taburi, le ținem sincronizate */
+  window.addEventListener("storage", function(e){ if(e.key === KEY){ S = load(); render(); } });
+
+  render(); tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
